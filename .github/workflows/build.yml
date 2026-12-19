@@ -1,0 +1,21 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode Project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build Unsigned IPA
+        run: |
+          xcodebuild -project EditSpec.xcodeproj -scheme EditSpec -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO BUILD_DIR=build
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/EditSpec.app Payload/
+          zip -r EditSpec.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EditSpec-IPA
+          path: EditSpec.ipa
