@@ -1,0 +1,17 @@
+name: EditSpec
+options:
+  bundleIdPrefix: com.local
+targets:
+  EditSpec:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - FPSCheckApp.swift
+      - VideoEngine.swift
+    settings:
+      base:
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: EditSpec
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Inspect raw video frame rate from your library"
